@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENVIO Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial}
+header{background:#202027;padding:20px;font-size:24px;font-weight:bold;color:#ffb45c}
+.container{padding:18px;max-width:700px;margin:auto}
+h2{color:#ffb45c}
+.card{background:#24242d;padding:18px;border-radius:12px;margin:15px 0}
+input,select,button{width:100%;padding:13px;margin:9px 0;border:0;border-radius:7px;font-size:15px}
+input,select{background:#363640;color:white}
+button{background:#ed9845;color:#111;font-weight:bold}
+.item{background:#30303a;padding:15px;border-radius:8px;margin:10px 0}
+.small{color:#bbb;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>🎬 ZENVIO ADMIN</header>
+<div class="container">
+
+<h2>Dashboard</h2>
+<div class="card">
+<h3>Welcome to ZENVIO</h3>
+<p>Manage your global entertainment platform.</p>
+<div class="item">🎥 Movies</div>
+<div class="item">📺 Mini Dramas</div>
+<div class="item">📱 Short Videos</div>
+<div class="item">🤖 AI Originals</div>
+</div>
+
+<div class="card">
+<h2>Content Details</h2>
+<form id="contentForm">
+<input id="title" placeholder="Video / Movie Title" required>
+
+<select id="category">
+<option>Movies</option>
+<option>Mini Dramas</option>
+<option>Short Videos</option>
+<option>AI Originals</option>
+</select>
+
+<select id="language">
+<option>English</option>
+<option>Urdu</option>
+<option>Hindi</option>
+<option>Korean</option>
+<option>Gujarati</option>
+<option>Tamil</option>
+<option>Telugu</option>
+<option>Bengali</option>
+<option>Japanese</option>
+<option>German</option>
+<option>Italian</option>
+<option>Turkish</option>
+</select>
+
+<input id="video" type="file" accept="video/*">
+<button type="submit">Add to Preview List</button>
+</form>
+<p class="small">Prototype only: this page does not upload or permanently store videos yet.</p>
+</div>
+
+<div class="card">
+<h2>Preview List</h2>
+<div id="list">No content added yet.</div>
+</div>
+
+</div>
+<script>
+document.getElementById("contentForm").addEventListener("submit",function(e){
+e.preventDefault();
+let title=document.getElementById("title").value;
+let category=document.getElementById("category").value;
+let language=document.getElementById("language").value;
+let file=document.getElementById("video").files[0];
+let list=document.getElementById("list");
+let item=document.createElement("div");
+item.className="item";
+item.textContent=title+" — "+category+" — "+language+
+(file?" — "+file.name:" — No video selected");
+if(list.textContent==="No content added yet.")list.textContent="";
+list.appendChild(item);
+this.reset();
+});
+</script>
+</body>
+</html>
