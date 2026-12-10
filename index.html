@@ -1,10 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>ZENVIO</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINOVA - Watch Anywhere</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#19191f;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold;color:#e50935}
+select{background:#292932;color:white;padding:9px;border:0;border-radius:6px}
+.hero{padding:45px 22px;background:linear-gradient(90deg,#17121d,#54132b);min-height:250px}
+.hero h1{font-size:36px;margin:12px 0}
+.hero p{color:#ddd;line-height:1.5}
+.btn{background:#e50935;color:white;border:0;padding:12px 22px;border-radius:6px;font-size:16px}
+section{padding:18px}
+h2{font-size:21px}
+.movies{display:flex;gap:13px;overflow-x:auto}
+.movie{min-width:145px;background:#22222a;border-radius:9px;overflow:hidden}
+.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(145deg,#63233c,#171727)}
+.movie h3{font-size:14px;padding:0 9px}
+.movie p{font-size:12px;color:#aaa;padding:0 9px}
+footer{text-align:center;color:#999;padding:25px;font-size:13px}
+</style>
 </head>
 <body>
-<h1>Welcome to ZENVIO</h1>
-<p>Global Movies, Mini Dramas and AI Originals</p>
+<header>
+<div class="logo">CINOVA</div>
+<select onchange="changeLanguage(this.value)">
+<option value="English">English</option>
+<option value="Urdu">اردو</option>
+<option value="Hindi">हिन्दी</option>
+<option value="Korean">한국어</option>
+<option value="Gujarati">ગુજરાતી</option>
+<option value="Tamil">தமிழ்</option>
+<option value="Telugu">తెలుగు</option>
+<option value="Bengali">বাংলা</option>
+<option value="Japanese">日本語</option>
+<option value="German">Deutsch</option>
+<option value="Italian">Italiano</option>
+<option value="Turkish">Türkçe</option>
+</select>
+</header>
+
+<div class="hero">
+<p>WELCOME TO CINOVA</p>
+<h1>Stories Without Borders</h1>
+<p>Discover movies, mini dramas and exclusive AI originals from around the world.</p>
+<button class="btn" onclick="document.getElementById('movies').scrollIntoView()">Explore Now</button>
+</div>
+
+<section id="movies">
+<h2>🔥 Trending Now</h2>
+<div class="movies">
+<div class="movie"><div class="poster">🎬</div><h3>Dream World</h3><p>AI Original</p></div>
+<div class="movie"><div class="poster">🌌</div><h3>Beyond Stars</h3><p>Mini Drama</p></div>
+<div class="movie"><div class="poster">🏙️</div><h3>City Lights</h3><p>Short Film</p></div>
+<div class="movie"><div class="poster">🦋</div><h3>New Beginning</h3><p>Drama</p></div>
+</div>
+</section>
+
+<section>
+<h2>🎥 CINOVA Originals</h2>
+<p>Original stories. New adventures. Only on CINOVA.</p>
+</section>
+
+<footer>© 2026 CINOVA. All Rights Reserved.</footer>
+
+<script>
+function changeLanguage(language){
+alert("Language selected: "+language);
+}
+</script>
 </body>
 </html>
