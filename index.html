@@ -1,75 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENVIO- Watch Anywhere</title>
+<title>ZENVIO - Watch Anywhere</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{padding:20px;background:#19191f;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;color:#e50935}
-select{background:#292932;color:white;padding:9px;border:0;border-radius:6px}
-.hero{padding:45px 22px;background:linear-gradient(90deg,#17121d,#54132b);min-height:250px}
-.hero h1{font-size:36px;margin:12px 0}
-.hero p{color:#ddd;line-height:1.5}
-.btn{background:#e50935;color:white;border:0;padding:12px 22px;border-radius:6px;font-size:16px}
-section{padding:18px}
-h2{font-size:21px}
-.movies{display:flex;gap:13px;overflow-x:auto}
-.movie{min-width:145px;background:#22222a;border-radius:9px;overflow:hidden}
-.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(145deg,#63233c,#171727)}
-.movie h3{font-size:14px;padding:0 9px}
-.movie p{font-size:12px;color:#aaa;padding:0 9px}
-footer{text-align:center;color:#999;padding:25px;font-size:13px}
+body{margin:0;background:#090b12;color:#fff;font-family:Arial,sans-serif}
+header{background:#111521;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #282d3a}
+.logo{font-size:29px;font-weight:900;color:#ff496c;letter-spacing:2px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+select{background:#242b3b;color:white;border:1px solid #444;padding:10px;border-radius:8px}
+.hero{padding:65px 7%;background:linear-gradient(100deg,#17172c,#25142b,#101521);min-height:300px}
+.hero small{color:#ff6380;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(34px,7vw,58px);margin:15px 0}
+.hero p{color:#c7c7d1;max-width:520px;line-height:1.7}
+.btn{display:inline-block;background:#ff496c;color:white;padding:13px 23px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:12px}
+.section{padding:25px 5%}
+.section h2{font-size:23px;margin-bottom:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:#171d2a;border-radius:12px;overflow:hidden;border:1px solid #292f3d;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.poster{height:155px;display:flex;align-items:center;justify-content:center;font-size:45px;background:linear-gradient(145deg,#42234b,#182e4c)}
+.card h3{font-size:15px;margin:12px 12px 5px}
+.card p{font-size:12px;color:#aeb4c2;margin:5px 12px 14px}
+.tag{color:#ff7890;font-size:11px;margin-left:12px}
+.banner{margin:20px 5%;padding:28px;border-radius:14px;background:linear-gradient(100deg,#28204a,#4a1d39)}
+.banner h2{margin-top:0}
+footer{text-align:center;padding:30px;color:#9ca3b2;background:#111521;margin-top:30px}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:45px 6%}
+ .section{padding:20px 4%}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .poster{height:135px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">ZENVIO</div>
-<select onchange="changeLanguage(this.value)">
-<option value="English">English</option>
-<option value="Urdu">اردو</option>
-<option value="Hindi">हिन्दी</option>
-<option value="Korean">한국어</option>
-<option value="Gujarati">ગુજરાતી</option>
-<option value="Tamil">தமிழ்</option>
-<option value="Telugu">తెలుగు</option>
-<option value="Bengali">বাংলা</option>
-<option value="Japanese">日本語</option>
-<option value="German">Deutsch</option>
-<option value="Italian">Italiano</option>
-<option value="Turkish">Türkçe</option>
-</select>
+ <div class="logo">ZENVIO</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#movies">Movies</a>
+  <a href="#dramas">Mini Dramas</a>
+  <a href="#shorts">Short Videos</a>
+  <a href="#originals">AI Originals</a>
+ </nav>
+ <select id="language" onchange="setLanguage()">
+  <option>English</option>
+  <option>اردو</option>
+  <option>Hindi</option>
+  <option>Korean</option>
+  <option>Gujarati</option>
+  <option>Tamil</option>
+  <option>Telugu</option>
+  <option>Bengali</option>
+  <option>Japanese</option>
+  <option>German</option>
+  <option>Italian</option>
+  <option>Turkish</option>
+ </select>
 </header>
 
-<div class="hero">
-<p>WELCOME TO ZENVIO</p>
-<h1>Stories Without Borders</h1>
-<p>Discover movies, mini dramas and exclusive AI originals from around the world.</p>
-<button class="btn" onclick="document.getElementById('movies').scrollIntoView()">Explore Now</button>
-</div>
-
-<section id="movies">
-<h2>🔥 Trending Now</h2>
-<div class="movies">
-<div class="movie"><div class="poster">🎬</div><h3>Dream World</h3><p>AI Original</p></div>
-<div class="movie"><div class="poster">🌌</div><h3>Beyond Stars</h3><p>Mini Drama</p></div>
-<div class="movie"><div class="poster">🏙️</div><h3>City Lights</h3><p>Short Film</p></div>
-<div class="movie"><div class="poster">🦋</div><h3>New Beginning</h3><p>Drama</p></div>
-</div>
+<main>
+<section class="hero" id="home">
+ <small>WELCOME TO ZENVIO</small>
+ <h1>Stories Without Borders.</h1>
+ <p>Discover movies, mini dramas, short videos and original AI stories from around the world.</p>
+ <a class="btn" href="#movies">Explore Now ▶</a>
 </section>
 
-<section>
-<h2>🎥 ZENVIO Originals</h2>
-<p>Original stories. New adventures. Only on ZENVIO.</p>
+<section class="section" id="movies">
+ <h2>🎬 Movies</h2>
+ <div class="cards">
+  <div class="card"><div class="poster">🎞️</div><span class="tag">FEATURED</span><h3>Featured Movies</h3><p>Discover new stories</p></div>
+  <div class="card"><div class="poster">🍿</div><span class="tag">LATEST</span><h3>Latest Movies</h3><p>Fresh entertainment</p></div>
+  <div class="card"><div class="poster">🌍</div><span class="tag">GLOBAL</span><h3>World Cinema</h3><p>Stories from everywhere</p></div>
+  <div class="card"><div class="poster">⭐</div><span class="tag">POPULAR</span><h3>Popular Movies</h3><p>Audience favourites</p></div>
+ </div>
 </section>
 
-<footer>© 2026 ZENVIO. All Rights Reserved.</footer>
+<section class="section" id="dramas">
+ <h2>📺 Mini Dramas</h2>
+ <div class="cards">
+  <div class="card"><div class="poster">❤️</div><h3>Romantic Stories</h3><p>Mini drama collection</p></div>
+  <div class="card"><div class="poster">🎭</div><h3>Emotional Stories</h3><p>Stories that move you</p></div>
+  <div class="card"><div class="poster">🔍</div><h3>Mystery Dramas</h3><p>Discover the unknown</p></div>
+  <div class="card"><div class="poster">😂</div><h3>Comedy Dramas</h3><p>Enjoy every moment</p></div>
+ </div>
+</section>
+
+<section class="section" id="shorts">
+ <h2>📱 Short Videos</h2>
+ <div class="cards">
+  <div class="card"><div class="poster">🔥</div><h3>Trending Shorts</h3><p>Popular short videos</p></div>
+  <div class="card"><div class="poster">✨</div><h3>New Shorts</h3><p>Fresh short content</p></div>
+  <div class="card"><div class="poster">🎬</div><h3>Creative Clips</h3><p>Creative moments</p></div>
+  <div class="card"><div class="poster">🌎</div><h3>Global Shorts</h3><p>Videos from the world</p></div>
+ </div>
+</section>
+
+<div class="banner">
+ <h2>🤖 ZENVIO Originals</h2>
+ <p>Original AI movies, creative films and exclusive stories.</p>
+ <a class="btn" href="#originals">Discover Originals</a>
+</div>
+
+<section class="section" id="originals">
+ <h2>🎥 AI Originals</h2>
+ <div class="cards">
+  <div class="card"><div class="poster">🤖</div><h3>AI Movies</h3><p>Original AI cinema</p></div>
+  <div class="card"><div class="poster">🌌</div><h3>AI Mini Series</h3><p>New digital stories</p></div>
+  <div class="card"><div class="poster">🚀</div><h3>Fantasy Worlds</h3><p>Imagine more</p></div>
+  <div class="card"><div class="poster">🌍</div><h3>Global AI Stories</h3><p>Stories without borders</p></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">ZENVIO</div>
+ <p>Global Movies • Mini Dramas • Short Videos • AI Originals</p>
+ <p>© 2026 ZENVIO. All Rights Reserved.</p>
+ <p>Original and licensed content only.</p>
+</footer>
 
 <script>
-function changeLanguage(language){
-alert("Language selected: "+language);
+function setLanguage(){
+ const language=document.getElementById("language").value;
+ alert("Selected language: "+language);
 }
 </script>
 </body>
